@@ -1,6 +1,6 @@
 # @wwwaiyan/design
 
-Shared design foundation for `wwwaiyan-main` and `wwwaiyan-portfolio-v3`: Ember colour tokens (dark and light), fonts, base styles and theme logic. Page layouts and components stay in each site.
+Shared design foundation for `wwwaiyan-portfolio-v4` and `wwwaiyan-landing`: Ember colour tokens (dark and light), fonts, base styles and theme logic. Page layouts and components stay in each site.
 
 ## Use
 
