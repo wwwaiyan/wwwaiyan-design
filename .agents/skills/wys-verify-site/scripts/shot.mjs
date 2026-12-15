@@ -82,6 +82,9 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.
 await send('Page.navigate', { url });
 await sleep(Number(process.env.WAIT || 3500));
 
+// An empty #root means the app did not render (server down, blank page, crash): fail loudly, never report ok.
+const rendered = await ev(`!!document.getElementById('root')?.childElementCount`);
+if (!rendered) { console.log(`EMPTY PAGE: nothing rendered at ${url} (is the server running?)`); done(2); }
 const sw = await ev('document.documentElement.scrollWidth');
 const cw = await ev('document.documentElement.clientWidth');
 console.log(`${size} ${theme}${reduce ? ' reduced-motion' : ''}: scrollWidth ${sw}, clientWidth ${cw} ${sw > cw ? 'OVERFLOW' : 'ok'}`);
