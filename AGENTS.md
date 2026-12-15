@@ -40,6 +40,8 @@ node -e "import('./src/vite.js').then(m => console.log(m.token('bg','dark'), m.t
 
 - 2026-12-15: v1.3.0 proposed on feat/palette-picker. Ember, Cyan, Amber and Mint support light and dark modes. Sites may set a defaultTheme in wysDesign. Saved choices take priority. Review via PR before release.
 
+- 2026-12-15: v1.4.0 proposed on feat/palette-picker: glass material. `--glass-fill`, `--glass-blur`, `--glass-edge`, `--glass-highlight`, `--glass-shadow`, `--glass-control`, `--glass-control-hover` (light and dark, built from the colour tokens so all palettes follow), and `src/materials.css` (`.glass`, `.glass .glass-control`, exported as `./materials.css`). One hairline edge and one faint top highlight only, after the user found the first header too heavy on white outlines. Text on glass is `--text`: worst case 5.85:1 over a solid accent (Mint dark). Handles reduced transparency, more contrast and no backdrop-filter.
+
 **As of 2026-12-15:**
 - **Done:**
   - v1.0.0: tokens, base, theme and plugin (`cc6bda7`)

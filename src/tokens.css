@@ -17,6 +17,17 @@
   --accent-text: #a34a2a; /* accent text on light bg, AA */
   --on-accent: #ffffff;
   --dot: rgb(120 104 84 / 0.18);
+
+  /* Glass material (floating bars, menus). Built from the colour tokens above, so every palette
+     follows. One hairline edge and one faint top highlight, nothing brighter: stacked white rims
+     read as clutter, most of all in dark mode. Used by .glass and .glass-control in materials.css. */
+  --glass-fill: color-mix(in srgb, var(--bg) 66%, transparent);
+  --glass-blur: blur(20px) saturate(170%);
+  --glass-edge: color-mix(in srgb, var(--text) 9%, transparent);
+  --glass-highlight: color-mix(in srgb, var(--surface) 70%, transparent);
+  --glass-shadow: 0 10px 28px -18px color-mix(in srgb, var(--text) 32%, transparent), 0 1px 2px color-mix(in srgb, var(--text) 5%, transparent);
+  --glass-control: color-mix(in srgb, var(--text) 5%, transparent);
+  --glass-control-hover: color-mix(in srgb, var(--text) 9%, transparent);
   color-scheme: light;
 }
 .dark, .dark [data-palette="ember"] {
@@ -31,6 +42,14 @@
   --accent-text: #e99a82;
   --on-accent: #1b1a18;
   --dot: rgb(232 227 214 / 0.10);
+
+  /* Dark glass: the highlight is the text colour at a low strength, never near-white. */
+  --glass-fill: color-mix(in srgb, var(--bg) 62%, transparent);
+  --glass-edge: color-mix(in srgb, var(--text) 10%, transparent);
+  --glass-highlight: color-mix(in srgb, var(--text) 8%, transparent);
+  --glass-shadow: 0 14px 34px -18px color-mix(in srgb, var(--bg) 90%, transparent), 0 1px 2px color-mix(in srgb, var(--bg) 50%, transparent);
+  --glass-control: color-mix(in srgb, var(--text) 6%, transparent);
+  --glass-control-hover: color-mix(in srgb, var(--text) 11%, transparent);
   color-scheme: dark;
 }
 
@@ -70,5 +89,6 @@
 
 /* Users who ask for more contrast: stronger dividers and secondary text, same palette. */
 @media (prefers-contrast: more) {
-  :root, :root[data-palette] { --muted: var(--soft); --line: color-mix(in srgb, var(--text) 45%, var(--bg)); }
+  :root, :root[data-palette] { --muted: var(--soft); --line: color-mix(in srgb, var(--text) 45%, var(--bg));
+    --glass-fill: color-mix(in srgb, var(--bg) 92%, transparent); --glass-edge: var(--line); }
 }
