@@ -1,0 +1,27 @@
+#!/bin/sh
+# wwwaiyan commit rules (enable once per clone: git config core.hooksPath .githooks)
+#   1. Author and committer: wwwaiyan <hello.waiyansoe@gmail.com>
+#   2. Subject starts with "feat: " or "fix: " (merges allowed)
+#   3. No Co-Authored-By trailers
+MSG_FILE="$1"
+WANT="wwwaiyan <hello.waiyansoe@gmail.com>"
+FIX_ID="git config user.name wwwaiyan && git config user.email hello.waiyansoe@gmail.com"
+
+subject=$(grep -v '^#' "$MSG_FILE" | head -n 1)
+case "$subject" in
+  "feat: "?*|"fix: "?*|"Merge "*) ;;
+  *) echo "commit-msg: subject must start with 'feat: ' or 'fix: ' (got: $subject)" >&2; exit 1 ;;
+esac
+
+if grep -qi '^co-authored-by:' "$MSG_FILE"; then
+  echo "commit-msg: remove Co-Authored-By lines; commits are authored by wwwaiyan only" >&2
+  exit 1
+fi
+
+for who in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+  case "$(git var $who)" in
+    "$WANT"*) ;;
+    *) echo "commit-msg: $who is '$(git var $who | sed 's/ [0-9]* [+-][0-9]*$//')', expected '$WANT'. Fix with: $FIX_ID" >&2; exit 1 ;;
+  esac
+done
+exit 0
