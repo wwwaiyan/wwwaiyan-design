@@ -1,0 +1,35 @@
+# @wwwaiyan/design
+
+Shared design foundation for `wwwaiyan-main` and `wwwaiyan-portfolio-v3`: Ember colour tokens (dark and light), fonts, base styles and theme logic. Page layouts and components stay in each site.
+
+## Use
+
+```ts
+// vite.config.ts
+import { wysDesign } from '@wwwaiyan/design/vite';
+export default defineConfig({ plugins: [react(), wysDesign()] });
+```
+
+```css
+/* first lines of the site stylesheet */
+@import '@wwwaiyan/design/tokens.css';
+@import '@wwwaiyan/design/base.css';
+```
+
+```ts
+import { useTheme, useMedia, EASE } from '@wwwaiyan/design/theme';
+```
+
+The plugin adds `<script src="/theme-init.js">` to `index.html` and ships the file, so the theme applies before first paint without an inline script (CSP friendly). Do not add your own pre-paint script.
+
+## Tokens
+
+`--bg --surface --surface-2 --line --text --soft --muted --accent --accent-text --on-accent --dot --sans --mono --ease --radius`
+
+## Releasing a change
+
+1. Edit, bump `version` in `package.json`, commit, tag `vX.Y.Z`, push the tag.
+2. In each site: `bun add github:wwwaiyan/wwwaiyan-design#vX.Y.Z` (or merge the Renovate PR).
+3. Check both sites in dark and light before merging.
+
+Locally both sites point at `file:../wwwaiyan-design` until the GitHub repo exists.

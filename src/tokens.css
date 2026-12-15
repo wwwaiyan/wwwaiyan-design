@@ -1,0 +1,35 @@
+/* @wwwaiyan/design: Ember palette. Single source of truth for colour, type and motion tokens.
+   Light is the default; the `.dark` class on <html> switches to dark (set by theme-init.js and useTheme). */
+:root {
+  --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 18px;
+
+  --bg: #f6f3ec;
+  --surface: #fffdf8;
+  --surface-2: #efeae0;
+  --line: #e0d9cb;
+  --text: #1f1d1a;
+  --soft: #45413a;
+  --muted: #6b6459;
+  --accent: #b4532f;      /* fills, bars, lines (AA with white text) */
+  --accent-text: #a34a2a; /* accent text on light bg, AA */
+  --on-accent: #ffffff;
+  --dot: rgb(120 104 84 / 0.18);
+  color-scheme: light;
+}
+.dark {
+  --bg: #1b1a18;
+  --surface: #22201d;
+  --surface-2: #2a2824;
+  --line: #35322d;
+  --text: #e8e3d6;
+  --soft: #cfc9bb;
+  --muted: #a39d90;
+  --accent: #df856c;
+  --accent-text: #e99a82;
+  --on-accent: #1b1a18;
+  --dot: rgb(232 227 214 / 0.10);
+  color-scheme: dark;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@wwwaiyan/design",
+  "version": "1.0.0",
+  "description": "Shared design foundation for Wai Yan Soe's sites: Ember tokens, base styles, theme logic.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "files": ["src"],
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./base.css": "./src/base.css",
+    "./theme": { "types": "./src/theme.d.ts", "default": "./src/theme.js" },
+    "./vite": { "types": "./src/vite.d.ts", "default": "./src/vite.js" }
+  },
+  "peerDependencies": { "react": ">=19", "react-dom": ">=19", "vite": ">=6" }
+}
