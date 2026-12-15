@@ -45,7 +45,7 @@
 [data-palette="amber"] {
   --bg: #fbfaf7; --surface: #ffffff; --surface-2: #f2f0ea; --line: #e3e0d7;
   --text: #1a1a18; --soft: #3d3c38; --muted: #6b6a64;
-  --accent: #e0a020; --accent-text: #8a5a05; --on-accent: #1a1a18; --dot: rgb(107 106 100 / 0.18);
+  --accent: #b97a09; --accent-text: #8a5a05; --on-accent: #1a1a18; --dot: rgb(107 106 100 / 0.18);
 }
 [data-palette="mint"] {
   --bg: #f4f8f7; --surface: #ffffff; --surface-2: #e9f1ef; --line: #d3e2de;
