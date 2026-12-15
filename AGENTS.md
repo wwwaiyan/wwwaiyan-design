@@ -48,10 +48,11 @@ node -e "import('./src/vite.js').then(m => console.log(m.token('bg','dark'), m.t
     - The theme is saved only when the user toggles. Until then it follows the OS setting, even when that changes. Before, the first load saved the theme and froze it.
     - The browser bar colour now follows the active theme, including a manual toggle.
     - Added a `prefers-contrast: more` block, `text-size-adjust`, and a more robust `.sr-only`.
-- **Not yet:** the GitHub repo `wwwaiyan/wwwaiyan-design` does not exist. The sites use `file:../wwwaiyan-design`.
+  - `shot.mjs` now fails when a page renders nothing (`988c86e`, from a parallel session).
+- **Published 2026-12-15:** public repo https://github.com/wwwaiyan/wwwaiyan-design, tag `v1.2.0`. Remote `git@wwwaiyan-github:wwwaiyan/wwwaiyan-design.git` (an SSH alias on the main laptop; on others use `git@github.com:`).
 - **Next:**
-  1. Create the repo, push it and tag `v1.2.0`.
-  2. Point both sites at `github:wwwaiyan/wwwaiyan-design#v1.2.0`. Their README and AGENTS.md still say `v1.1.0`; update those in each site's own session.
+  1. In each site's own session, switch to `"@wwwaiyan/design": "github:wwwaiyan/wwwaiyan-design#v1.2.0"`, run `bun install`, check, and commit. Their README and AGENTS.md still say `v1.1.0`.
+  2. Sync the skills to the sites (rsync line in `wys-session`). `shot.mjs` changed in `988c86e`.
 - **Ideas, not done:**
   - Visible borders for form controls need 3:1 against the background, and `--line` gives only about 1.3:1. If a site adds inputs, add a `--control-border` token.
   - Add a `scroll-offset` token if both sites keep repeating `scroll-margin-top`.

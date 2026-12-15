@@ -32,4 +32,4 @@ The plugin adds `<script src="/theme-init.js">` to `index.html` and ships the fi
 2. In each site: `bun add github:wwwaiyan/wwwaiyan-design#vX.Y.Z` (or merge the Renovate PR).
 3. Check both sites in dark and light before merging.
 
-Locally both sites point at `file:../wwwaiyan-design` until the GitHub repo exists.
+Install in a site: `bun add github:wwwaiyan/wwwaiyan-design#v1.2.0`. For local work on the package itself, a site can temporarily point at `file:../wwwaiyan-design`.
