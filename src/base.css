@@ -1,6 +1,7 @@
 /* @wwwaiyan/design: shared reset and accessibility basics. Import after tokens.css. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+html { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; /* no font inflation on rotated phones */ }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { overflow-x: clip; }
 a { color: inherit; }
@@ -8,7 +9,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 ul, ol { list-style: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: -9999px; z-index: 200; }
 .skip:focus { left: 16px; top: 16px; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; }
 /* The theme toggle animates its own circular reveal; disable the default cross-fade. */

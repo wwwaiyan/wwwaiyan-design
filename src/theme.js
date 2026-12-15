@@ -13,17 +13,34 @@ const read = () => {
 
 export const EASE = [0.22, 1, 0.36, 1];
 
-/** Saved choice, else system preference. Toggle plays a circular reveal from the click point
+const systemTheme = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+/* Point the browser bar colour (both theme-color metas) at the active theme, so a manual
+   choice that differs from the OS setting does not leave a mismatched bar. */
+const syncThemeColor = () => {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (bg) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bg));
+};
+
+/** Saved choice, else system preference (and keeps following the system until the user picks).
+ *  Only an explicit toggle is saved. Toggle plays a circular reveal from the click point
  *  (skipped when reduced motion is on or View Transitions are unsupported). */
 export function useTheme() {
-  const [theme, setTheme] = useState(() => read() ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  const [theme, setTheme] = useState(() => read() ?? systemTheme());
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    try { localStorage.setItem('theme', theme); } catch { /* storage blocked */ }
+    syncThemeColor();
   }, [theme]);
+  useEffect(() => {
+    const mq = matchMedia('(prefers-color-scheme: light)');
+    const on = () => { if (!read()) setTheme(systemTheme()); };
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
 
   const toggle = (e) => {
     const next = theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', next); } catch { /* storage blocked */ }
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTheme(next);
       return;

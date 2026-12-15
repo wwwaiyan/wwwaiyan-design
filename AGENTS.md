@@ -41,11 +41,17 @@ node -e "import('./src/vite.js').then(m => console.log(m.token('bg','dark'), m.t
 **As of 2026-12-15:**
 - **Done:**
   - v1.0.0: tokens, base, theme and plugin (`cc6bda7`)
-  - v1.1.0: the plugin now also generates the favicon and `theme-color` from the tokens. This fixed v4, which still had the old cyan v3 favicon.
-  - Added the skills and this file.
-- **Not yet:** the GitHub repo `wwwaiyan/wwwaiyan-design` does not exist yet. The sites use `file:../wwwaiyan-design`.
+  - v1.1.0: the plugin generates the favicon and `theme-color` from the tokens (`e52fd9f`)
+  - Skills, AGENTS.md and commit hook (`d2627e7`)
+  - v1.2.0, from a UI/UX review:
+    - All text and accent pairs measured at WCAG AA or better in both themes. The lowest is light `on-accent` on `accent`, at 4.98.
+    - The theme is saved only when the user toggles. Until then it follows the OS setting, even when that changes. Before, the first load saved the theme and froze it.
+    - The browser bar colour now follows the active theme, including a manual toggle.
+    - Added a `prefers-contrast: more` block, `text-size-adjust`, and a more robust `.sr-only`.
+- **Not yet:** the GitHub repo `wwwaiyan/wwwaiyan-design` does not exist. The sites use `file:../wwwaiyan-design`.
 - **Next:**
-  1. With the user's OK, create the **public** repo (it holds only CSS and JS, and a public repo means Vercel needs no token).
-  2. Push and tag `v1.1.0`.
-  3. Point both sites at `github:wwwaiyan/wwwaiyan-design#v1.1.0`.
-- **Waiting on the user:** approval to create and push the repo.
+  1. Create the repo, push it and tag `v1.2.0`.
+  2. Point both sites at `github:wwwaiyan/wwwaiyan-design#v1.2.0`. Their README and AGENTS.md still say `v1.1.0`; update those in each site's own session.
+- **Ideas, not done:**
+  - Visible borders for form controls need 3:1 against the background, and `--line` gives only about 1.3:1. If a site adds inputs, add a `--control-border` token.
+  - Add a `scroll-offset` token if both sites keep repeating `scroll-margin-top`.
