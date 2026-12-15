@@ -14,6 +14,7 @@ const read = () => {
 export const EASE = [0.22, 1, 0.36, 1];
 
 const systemTheme = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+const configuredTheme = () => document.querySelector('script[data-default-theme]')?.dataset.defaultTheme;
 
 /* Point the browser bar colour (both theme-color metas) at the active theme, so a manual
    choice that differs from the OS setting does not leave a mismatched bar. */
@@ -22,16 +23,17 @@ const syncThemeColor = () => {
   if (bg) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bg));
 };
 
-/** Saved choice, else system preference (and keeps following the system until the user picks).
+/** Saved choice, else the configured default or a live system preference.
  *  Only an explicit toggle is saved. Toggle plays a circular reveal from the click point
  *  (skipped when reduced motion is on or View Transitions are unsupported). */
 export function useTheme() {
-  const [theme, setTheme] = useState(() => read() ?? systemTheme());
+  const [theme, setTheme] = useState(() => read() ?? configuredTheme() ?? systemTheme());
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     syncThemeColor();
   }, [theme]);
   useEffect(() => {
+    if (configuredTheme()) return;
     const mq = matchMedia('(prefers-color-scheme: light)');
     const on = () => { if (!read()) setTheme(systemTheme()); };
     mq.addEventListener('change', on);
@@ -56,6 +58,34 @@ export function useTheme() {
     });
   };
   return { theme, toggle };
+}
+
+/** Optional palettes. Ember is the default and has no data-palette attribute. */
+export const PALETTES = [
+  { id: 'ember', name: 'Ember' },
+  { id: 'cyan', name: 'Cyan' },
+  { id: 'amber', name: 'Amber' },
+  { id: 'mint', name: 'Mint' },
+];
+const readPalette = () => {
+  try {
+    const s = localStorage.getItem('palette');
+    return PALETTES.some((p) => p.id === s) ? s : 'ember';
+  } catch {
+    return 'ember';
+  }
+};
+
+/** Saved palette (default Ember). Sets data-palette on <html> and saves the choice. */
+export function usePalette() {
+  const [palette, setPalette] = useState(readPalette);
+  useEffect(() => {
+    const el = document.documentElement;
+    if (palette === 'ember') delete el.dataset.palette; else el.dataset.palette = palette;
+    try { localStorage.setItem('palette', palette); } catch { /* storage blocked */ }
+    syncThemeColor();
+  }, [palette]);
+  return { palette, setPalette };
 }
 
 /** Live media query match. */

@@ -22,7 +22,7 @@ The shared design system for Wai Yan Soe's sites. **It is the single source of t
 ## Rules
 
 - Change light and dark values together. Text tokens must meet WCAG AA in both themes.
-- A new colour must be a **semantic** token (named for its role), and only after the user agrees, since the palette is Ember only.
+- A new colour must be a **semantic** token (named for its role), and only after the user agrees, for changes beyond the approved palettes.
 - Semver: a patch for value tweaks, a minor for a new token or export, a major for a removed or renamed token.
 - After any change, rebuild **both** sites and check dark and light (`wys-verify-site`).
 - No secrets. No em dashes in any user-facing text. Get the user's OK before pushing, tagging or creating repos.
@@ -37,6 +37,8 @@ node -e "import('./src/vite.js').then(m => console.log(m.token('bg','dark'), m.t
 ```
 
 ## Status (update at the end of every session)
+
+- 2026-12-15: v1.3.0 proposed on feat/palette-picker. Ember, Cyan, Amber and Mint support light and dark modes. Sites may set a defaultTheme in wysDesign. Saved choices take priority. Review via PR before release.
 
 **As of 2026-12-15:**
 - **Done:**

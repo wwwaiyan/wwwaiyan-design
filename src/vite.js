@@ -12,7 +12,7 @@ const tokens = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
 
 /** Read a custom property from the `:root` (light) or `.dark` block of tokens.css. */
 export function token(name, mode = 'light') {
-  const block = tokens.match(mode === 'dark' ? /\.dark\s*\{([^}]*)\}/ : /:root\s*\{([^}]*)\}/)?.[1] ?? '';
+  const block = tokens.match(mode === 'dark' ? /\.dark(?:,[^{]*)?\{([^}]*)\}/ : /:root(?:,[^{]*)?\{([^}]*)\}/)?.[1] ?? '';
   const value = block.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1]?.trim();
   if (!value) throw new Error(`@wwwaiyan/design: token --${name} (${mode}) not found in tokens.css`);
   return value;
@@ -32,7 +32,7 @@ const serve = (type, body) => (_req, res) => {
   res.end(body);
 };
 
-export function wysDesign() {
+export function wysDesign({ defaultTheme } = {}) {
   return {
     name: 'wys-design',
     // Resolve React from the site, never from this package (one React copy, works with linked installs).
@@ -47,7 +47,7 @@ export function wysDesign() {
     },
     transformIndexHtml() {
       return [
-        { tag: 'script', attrs: { src: `/${THEME_FILE}` }, injectTo: 'head-prepend' },
+        { tag: 'script', attrs: { src: `/${THEME_FILE}`, ...(defaultTheme && { 'data-default-theme': defaultTheme }) }, injectTo: 'head-prepend' },
         { tag: 'meta', attrs: { name: 'theme-color', content: token('bg', 'dark'), media: '(prefers-color-scheme: dark)' }, injectTo: 'head' },
         { tag: 'meta', attrs: { name: 'theme-color', content: token('bg', 'light'), media: '(prefers-color-scheme: light)' }, injectTo: 'head' },
         { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: `/${ICON_FILE}` }, injectTo: 'head' },
