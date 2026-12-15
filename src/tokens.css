@@ -4,7 +4,16 @@
   --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Shape scale: --radius is the card default; pick the nearest step, never a raw px. */
+  --radius-xs: 3px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  /* Elevation: scrim behind modals, shadow for floating previews. Same in both themes. */
+  --scrim: rgb(0 0 0 / 0.72);
+  --shadow-float: 0 24px 60px -20px rgb(0 0 0 / 0.5);
 
   --bg: #f6f3ec;
   --surface: #fffdf8;

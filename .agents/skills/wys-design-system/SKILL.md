@@ -42,12 +42,16 @@ Ember (warm neutrals plus a terracotta accent) is the default palette. Since v1.
 
 - `@import '@wwwaiyan/design/tokens.css';` and `@import '@wwwaiyan/design/base.css';` as its first lines, then `@import '@wwwaiyan/design/materials.css';` if it uses a material
 - `var(--token)` and `color-mix()` built from tokens
+- Radius only from the shape scale: `--radius-xs` (3px), `--radius-sm` (8px), `--radius-md` (12px), `--radius` (18px, cards), `--radius-lg` (24px, large panels), `--radius-pill`, or `0`. Pick the nearest step; never type px.
+- Elevation from tokens: `--scrim` behind modals, `--shadow-float` for floating previews, `--glass-shadow` on glass.
+- Layout-only custom properties (grid columns, sizes, stagger index such as `--cols`, `--pw`, `--cable`, inline `--i`). They must never hold a colour, radius, shadow or easing.
 - Documented exceptions only:
-  - the portfolio's résumé "paper" pages (`.face`: `#fff` and `#18181b`)
+  - the portfolio's résumé "paper" pages (`.face`: `#fff`, `#18181b`, and its `rgb(0 0 0 / x)` page shadows and `.shade` fold gradients; the cover highlight `rgb(255 255 255 / 0.18)`)
   - `#000` and `rgb(0 0 0 / x)` inside `mask-image` (alpha masks, not colours)
   - vendor logo files
 
 **Check:** `grep -nE '#[0-9a-fA-F]{3,8}\b|rgb\(' site/site.css src/styles.css`. Every hit must be one of the exceptions above.
+**Check radius:** `grep -nE 'border-radius:[^;]*[0-9]px' site/site.css src/styles.css` must return nothing.
 
 ## Changing the design (steps)
 
@@ -65,7 +69,8 @@ Ember (warm neutrals plus a terracotta accent) is the default palette. Since v1.
 
 ## Red flags: stop and move the change to the package
 
-- Adding `--anything:` custom properties in a site stylesheet
+- Adding `--anything:` custom properties in a site stylesheet that hold a colour, radius, shadow or easing
+- Typing a px radius or a raw shadow colour
 - Typing a hex colour in a site component or stylesheet
 - Editing `<meta name="theme-color">`, a favicon, or a pre-paint script in a site
 - "It's only for this one card" or "the other site won't need it": it still goes in the package, as a semantic token
