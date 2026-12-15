@@ -1,6 +1,6 @@
 # @wwwaiyan/design
 
-Shared design foundation for `wwwaiyan-portfolio-v4` and `wwwaiyan-landing`: Ember colour tokens (dark and light), fonts, base styles and theme logic. Page layouts and components stay in each site.
+Shared design foundation for `wwwaiyan-portfolio-v4` and `wwwaiyan-landing`: Ember, Cyan, Amber and Mint colour tokens (dark and light), fonts, base styles and theme logic. Page layouts and components stay in each site.
 
 ## Use
 
@@ -17,10 +17,12 @@ export default defineConfig({ plugins: [react(), wysDesign()] });
 ```
 
 ```ts
-import { useTheme, useMedia, EASE } from '@wwwaiyan/design/theme';
+import { PALETTES, usePalette, useTheme, useMedia, EASE } from '@wwwaiyan/design/theme';
 ```
 
 The plugin adds `<script src="/theme-init.js">` to `index.html` and ships the file, so the theme applies before first paint without an inline script (CSP friendly). Do not add your own pre-paint script.
+
+Use `wysDesign({ defaultTheme: "dark" })` for a dark first visit. Without a default the theme follows the system. Saved choices take priority. `usePalette()` returns `palette` and `setPalette`, with Ember as the initial palette.
 
 ## Tokens
 

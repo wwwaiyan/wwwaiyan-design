@@ -1,0 +1,28 @@
+/* @wwwaiyan/design: materials. Import after tokens.css. Values come from the --glass-* tokens. */
+
+/* Glass: a frosted surface for bars and menus that float over content.
+   Text on it uses --text: content of any colour can pass behind, and the fill strength
+   (62% dark, 66% light) keeps --text at AA or better over a solid accent in every palette. */
+.glass {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+}
+/* No backdrop blur, or the user asked for less transparency: a solid surface instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Controls sitting on glass: a soft fill and no outline, so the bar keeps a single edge.
+   Scoped to .glass so it outranks a site's own button styles only where the control is on glass. */
+.glass .glass-control {
+  background: var(--glass-control);
+  border-color: transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+.glass .glass-control:hover { background: var(--glass-control-hover); }
